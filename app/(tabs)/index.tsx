@@ -1,98 +1,106 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
+import { useState } from "react";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const [pumpOn, setPumpOn] = useState(false);
+  const [lightOn, setLightOn] = useState(true);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Smart Hydroponics 🌱</Text>
+      <Text style={styles.subtitle}>Live system dashboard</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Temperature</Text>
+        <Text style={styles.value}>24°C</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Humidity</Text>
+        <Text style={styles.value}>68%</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Water Level</Text>
+        <Text style={styles.value}>Good</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Pump</Text>
+        <Text style={styles.value}>{pumpOn ? "ON" : "OFF"}</Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => setPumpOn(!pumpOn)}
+        >
+          <Text style={styles.buttonText}>
+            {pumpOn ? "Turn Pump OFF" : "Turn Pump ON"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>Grow Light</Text>
+        <Text style={styles.value}>{lightOn ? "ON" : "OFF"}</Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => setLightOn(!lightOn)}
+        >
+          <Text style={styles.buttonText}>
+            {lightOn ? "Turn Light OFF" : "Turn Light ON"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    padding: 22,
+    paddingTop: 70,
+    backgroundColor: "#eef7ef",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  title: {
+    fontSize: 30,
+    fontWeight: "800",
+    textAlign: "center",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  subtitle: {
+    fontSize: 16,
+    color: "#5f6f62",
+    textAlign: "center",
+    marginTop: 6,
+    marginBottom: 24,
+  },
+  card: {
+    backgroundColor: "white",
+    padding: 18,
+    borderRadius: 18,
+    marginBottom: 14,
+  },
+  label: {
+    fontSize: 15,
+    color: "#6b7280",
+  },
+  value: {
+    fontSize: 25,
+    fontWeight: "800",
+    marginTop: 4,
+    marginBottom: 10,
+  },
+  button: {
+    backgroundColor: "#2f7d32",
+    padding: 13,
+    borderRadius: 12,
+    alignItems: "center",
+    marginTop: 6,
+  },
+  buttonText: {
+    color: "white",
+    fontWeight: "700",
+    fontSize: 16,
   },
 });
