@@ -1,50 +1,76 @@
-# Welcome to your Expo app 👋
+🌱 Smart Hydroponics App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform mobile app built using Expo for monitoring and controlling a smart hydroponics system.
 
-## Get started
+⸻
 
-1. Install dependencies
+🚀 Setup Instructions
 
-   ```bash
-   npm install
-   ```
+1. Install Node.js
 
-2. Start the app
+Download and install the LTS version from:
+https://nodejs.org
 
-   ```bash
-   npx expo start
-   ```
+⸻
 
-In the output, you'll find options to open the app in a
+2. Clone the repository
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+git clone https://github.com/MadhavBaghla2004/Hydroponics-App.git
+cd Hydroponics-App
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+⸻
 
-## Get a fresh project
+3. Install dependencies
 
-When you're ready, run:
+npm install
 
-```bash
-npm run reset-project
-```
+⸻
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+4. Install Expo Go (on your phone)
 
-## Learn more
+* iPhone → App Store
+* Android → Play Store
+    Search for Expo Go
 
-To learn more about developing your project with Expo, look at the following resources:
+⸻
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+5. Run the app
 
-## Join the community
+npx expo start --tunnel
 
-Join our community of developers creating universal apps.
+⸻
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+6. Open the app
+
+* Open Expo Go
+* Scan the QR code
+* The app will load on your phone
+
+⸻
+
+🔁 Updating the app
+
+After pulling new changes:
+
+git pull
+npx expo start --tunnel
+
+⸻
+
+⚠️ Notes
+
+* Keep the terminal running while using the app
+* Press r in terminal to reload
+* Use --clear if something breaks:
+
+npx expo start --tunnel --clear
+
+⸻
+
+🛠 Tech Stack
+
+* React Native (Expo)
+* JavaScript / TypeScript
+
+
+
